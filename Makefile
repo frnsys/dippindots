@@ -273,6 +273,8 @@ theme:  # wallpaper, fonts, etc
 	fnt install google-gabarito
 	fnt install google-spacemono
 	fnt install google-ibmplexsans
+	fnt install google-piazzolla
+	fnt install google-ysabeau
 	fnt install google-nanummyeongjo
 	fnt install fonts-fantasque-sans
 	fnt install google-atkinsonhyperlegible
