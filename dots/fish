@@ -18,8 +18,6 @@ function fish_prompt -d "Custom prompt"
     switch $full_hostname
         case "anarres"
             set shorthand_name "𝖆"
-        case "marain"
-            set shorthand_name "🜲 "
         case "localhost"
             set shorthand_name "⌘"
         case '*'
@@ -59,9 +57,6 @@ abbr -a mv "mv -i"
 # Smart case ripgrep
 abbr -a rg "rg -S"
 
-# Easier than z
-abbr -a e "z"
-
 # Git
 abbr -a gd "git diff"
 abbr -a ga "git add"
@@ -87,6 +82,8 @@ abbr -a w "cd ~/work"
 abbr -a p "cd ~/projects"
 abbr -a dl "cd ~/downloads"
 abbr -a dots "cd ~/.dots"
+abbr -a m "cd ~/notes/shared/memory && yazi"
+abbr -a f "cd ~/notes/shared/fugue && yazi"
 abbr -a ytdl "yt-dlp --remote-components ejs:github -f 'bv[height<=1080]+ba'"
 abbr -a ytdla "yt-dlp --remote-components ejs:github --extract-audio"
 
