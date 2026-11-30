@@ -121,6 +121,8 @@ settings:
     global: '1px solid #111111'
   hints.chars:
     global: nrtshaeildcfou
+  input.mode_override:
+    '*://docs.google.com/document/*': passthrough
   statusbar.widgets:
     global:
     - keypress
