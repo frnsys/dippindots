@@ -18,6 +18,9 @@ cache_dir  = ""
 text = [
     { run = 'vi %s', block = true, desc = "Editor" },
 ]
+doc = [
+    { run = 'libreoffice %s', block = false, orphan = true, desc = "Open" },
+]
 archive = [
     { run = 'ouch decompress --dir . %s', desc = "Extract here" },
 ]
@@ -79,7 +82,8 @@ rules = [
     { url = "*.typ", use = ["text"] },
     { url = "*.ora", use = "image" },
     { url = "*.blend", use = "blend" },
-    { mime = "*/{xml,javascript,wine-extension-ini}", use = ["text"] },
+
+    { url = "*.docx", use = "doc" },
 
     { mime = "text/*", use = "text" },
     { mime = "image/*", use = "image" },
@@ -101,6 +105,7 @@ rules = [
     { mime = "application/x-bzip2", use = "archive" },
     { mime = "application/x-7z-compressed", use = "archive" },
     { mime = "application/x-rar", use = "archive" },
+    { mime = "*/{xml,javascript,wine-extension-ini}", use = ["text"] },
 
     { mime = "*", use = "fallback" },
 ]
