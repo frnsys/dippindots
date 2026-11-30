@@ -12,3 +12,7 @@
 .qute-readability a {
     color: #b8c4f0;
 }
+
+.promotedlink, .ad-container, .premium-banner-outer {
+ display: none !important;
+}
