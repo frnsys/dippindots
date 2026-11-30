@@ -107,14 +107,16 @@ binds {
     Mod+Space { spawn "sh" "-c" "bemenu-run -l 10 -p \">\""; }
     Mod+Shift+Semicolon { spawn "sh" "-c" "kitty --title ncmpcpp -e ncmpcpp"; }
     Mod+T { spawn "sh" "-c" "kitty --title todo --working-directory ~/notes -e nvim todo.md"; }
-    Mod+P { spawn "sh" "-c" "kitty --title kpass -o EDITOR=nvim -e kpass ~/docs/pass.kdbx"; }
-    Mod+Q allow-when-locked=true { spawn "lock"; }
+    Mod+P { spawn "sh" "-c" "kitty --title kpass -o EDITOR=nvim -e kpass ~/docs/pass.kdbx --otp ~/docs/otp.kdbx"; }
+    Mod+Escape allow-when-locked=true { spawn "lock"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "2%+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "2%-"; }
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "+10000"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "10000-"; }
+    XF86MonBrightnessUp  allow-when-locked=true { spawn "brightnessctl" "set" "+10000"; }
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn "sh" "-c" "if [ $(brightnessctl get) -eq 0 ]; then sleep 0.2 && niri msg action power-off-monitors; else brightnessctl set 5%-; fi";
+    }
 
     Mod+Shift+Q { close-window; }
 
