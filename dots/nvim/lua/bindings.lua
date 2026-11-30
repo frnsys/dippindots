@@ -9,9 +9,42 @@ end
 -- Check if a binding if used, e.g.
 -- :verbose nmap <c-f>
 
+
 --- Tabs
--- _("[", ":tabnext<cr>", { "n" }, { nowait = true })
--- _("]", ":tabprevious<cr>", { "n" }, { nowait = true })
+-- This is complicated;
+-- it has to run after plugins and filetype plugins.
+local function is_bracket_map(lhs)
+  return lhs:match('^[%[%]].') ~= nil
+end
+
+local function clear_bracket_maps(buf)
+  for _, m in ipairs(vim.api.nvim_get_keymap('n')) do
+    if is_bracket_map(m.lhs) then
+      pcall(vim.keymap.del, 'n', m.lhs)
+    end
+  end
+  if buf and vim.api.nvim_buf_is_valid(buf) then
+    for _, m in ipairs(vim.api.nvim_buf_get_keymap(buf, 'n')) do
+      if is_bracket_map(m.lhs) then
+        pcall(vim.keymap.del, 'n', m.lhs, { buffer = buf })
+      end
+    end
+  end
+end
+
+vim.api.nvim_create_autocmd({
+  'VimEnter', 'FileType', 'BufEnter', 'LspAttach'
+}, {
+  group = vim.api.nvim_create_augroup('NoBracketMaps', { clear = true }),
+  callback = function(ev)
+    -- defer so other handlers for the same event have set their maps first
+    vim.schedule(function() clear_bracket_maps(ev.buf) end)
+  end,
+})
+
+vim.keymap.set('n', ']', '<cmd>tabnext<cr>')
+vim.keymap.set('n', '[', '<cmd>tabprevious<cr>')
+
 
 --- Prevent some motions from adding to the jumplist
 vim.keymap.set({ "n" }, "gg", function()
@@ -30,6 +63,8 @@ end, {
 _('G', ':keepjumps norm! G<cr>', { "n" })
 _('n', ':keepjumps norm! n<cr>', { "n" })
 _('N', ':keepjumps norm! n<cr>', { "n" })
+
+_('D', 'dd', {"n"})
 
 --- Jump between matching delimiters
 _('m', '%', {"n", "x", "o"})
