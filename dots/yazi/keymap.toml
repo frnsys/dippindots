@@ -75,11 +75,11 @@ keymap = [
 	{ on = [ "g", "w" ],    run = "cd ~/work",        desc = "Go to the work directory" },
 	{ on = [ "g", "p" ],    run = "cd ~/projects",    desc = "Go to the projects directory" },
 	{ on = [ "g", "t" ],    run = "cd /tmp",          desc = "Go to the temporary directory" },
-	# { on = [ "F" ],         run = "cd --interactive", desc = "Go to a directory interactively" },
 	{ on = [ "s" ],         run = "search fd",        desc = "Search files by name using fd" },
 	{ on = [ "S" ],         run = "search rg",        desc = "Search files by content using ripgrep" },
 	{ on = [ "f" ],         run = "plugin fzf",       desc = "Jump to a directory, or reveal a file using fzf" },
 	{ on = [ "F" ],         run = "plugin zoxide",    desc = "Jump to a directory via zoxide" },
+	# { on = [ "F" ],         run = "cd --interactive", desc = "Go to a directory interactively" },
 ]
 
 [tasks]

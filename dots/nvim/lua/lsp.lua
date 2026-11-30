@@ -131,6 +131,7 @@ vim.lsp.config["rust"] = {
     ["rust-analyzer"] = {
       cargo = {
         targetDir = "target/ra",
+        -- target = "wasm32-unknown-unknown",
       },
       files = {
         excludeDirs = {
